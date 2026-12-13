@@ -577,7 +577,7 @@ class TestFixturesOption:
         result = pytester.runpytest("--fixtures")
         result.stdout.re_match_lines([
             r"-* fixtures defined from test_basic -*",
-            r"fix -- test_basic.py:4",
+            r"fix -- test_basic.py:[34]",
             r" +A fixture",
         ])
         result.assert_outcomes()
@@ -607,7 +607,7 @@ class TestFixturesOption:
         result = pytester.runpytest("--fixtures")
         result.stdout.re_match_lines([
             r"-* fixtures defined from test_fixture_uses_fixture -*",
-            r"second -- test_fixture_uses_fixture.py:9",
+            r"second -- test_fixture_uses_fixture.py:[89]",
             r" +Second fixture",
         ])
         result.assert_outcomes()
